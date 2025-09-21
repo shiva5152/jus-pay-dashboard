@@ -1,4 +1,4 @@
-import { Button, HStack, Icon, Stack, Tag, Text } from "@chakra-ui/react";
+import { Button, HStack, Icon, Stack, Tag, Text, useColorModeValue } from "@chakra-ui/react";
 import React from "react";
 import { motion } from "framer-motion";
 import {
@@ -7,6 +7,12 @@ import {
   AiOutlineArrowUp,
 } from "react-icons/ai";
 const PortfolioSection = () => {
+  const bgColor = useColorModeValue('white', 'dark.900');
+  const textColor = useColorModeValue('gray.800', 'white');
+  const secondaryTextColor = useColorModeValue('gray.600', 'dark.300');
+  const borderColor = useColorModeValue('rgba(0, 0, 0, 0.2)', 'rgba(255, 255, 255, 0.1)');
+  const boxShadow = useColorModeValue('0 8px 32px rgba(0, 0, 0, 0.1)', '0 8px 32px rgba(0, 0, 0, 0.3)');
+  
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -15,7 +21,7 @@ const PortfolioSection = () => {
     >
       <HStack
         justify="space-between"
-        bg="dark.900"
+        bg={bgColor}
         className="card-gradient"
         borderRadius="xl"
         p="6"
@@ -31,8 +37,8 @@ const PortfolioSection = () => {
           base: 4,
           xl: 0,
         }}
-        border="1px solid rgba(255, 255, 255, 0.1)"
-        boxShadow="0 8px 32px rgba(0, 0, 0, 0.3)"
+        border={`1px solid ${borderColor}`}
+        boxShadow={boxShadow}
       >
         <HStack
           spacing={{
@@ -54,14 +60,14 @@ const PortfolioSection = () => {
             transition={{ delay: 0.2, duration: 0.5 }}
           >
             <Stack>
-              <HStack color="dark.300">
+              <HStack color={secondaryTextColor}>
                 <Text fontSize="sm" fontFamily="Space Mono, monospace">Total Portfolio Value</Text>
                 <Icon as={AiOutlineInfoCircle} />
               </HStack>
               <Text 
                 textStyle="h2" 
                 fontWeight="600" 
-                color="white"
+                color={textColor}
                 fontFamily="Sora, sans-serif"
               >
                 ₹ 112,312.24
@@ -75,7 +81,7 @@ const PortfolioSection = () => {
             transition={{ delay: 0.4, duration: 0.5 }}
           >
             <Stack>
-              <HStack color="dark.300">
+              <HStack color={secondaryTextColor}>
                 <Text fontSize="sm" fontFamily="Space Mono, monospace">Wallet Balances</Text>
               </HStack>
               <HStack
@@ -93,7 +99,7 @@ const PortfolioSection = () => {
                   <Text 
                     textStyle="h2" 
                     fontWeight="600" 
-                    color="white"
+                    color={textColor}
                     fontFamily="Sora, sans-serif"
                   >
                     22.39401000
@@ -111,7 +117,7 @@ const PortfolioSection = () => {
                   <Text 
                     textStyle="h2" 
                     fontWeight="600" 
-                    color="white"
+                    color={textColor}
                     fontFamily="Sora, sans-serif"
                   >
                     ₹ 1,300.00

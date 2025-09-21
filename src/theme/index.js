@@ -2,6 +2,11 @@ import { extendTheme, withDefaultColorScheme } from "@chakra-ui/react";
 
 export const theme = extendTheme(
   {
+    config: {
+      initialColorMode: 'dark',
+      useSystemColorMode: false,
+      cssVarPrefix: 'chakra',
+    },
     colors: {
       purple: {
         500: "#5F00D9",
@@ -31,6 +36,20 @@ export const theme = extendTheme(
         800: "#414149",
         900: "#38383f",
         950: "#1a1a1d", // Main dark background
+      },
+      // Light theme colors
+      light: {
+        50: "#fafafa",
+        100: "#f5f5f5",
+        200: "#e5e5e5",
+        300: "#d4d4d4",
+        400: "#a3a3a3",
+        500: "#737373",
+        600: "#525252",
+        700: "#404040",
+        800: "#262626",
+        900: "#171717",
+        950: "#0a0a0a",
       },
       accent: {
         teal: "#00D4AA",
@@ -114,23 +133,34 @@ export const theme = extendTheme(
       "4xl": { base: "30px", md: "32px" },
     },
     styles: {
-      global: {
+      global: (props) => ({
         // styles for the `body`
         body: {
-          bg: "dark.950",
-          color: "white",
+          color: props.colorMode === 'dark' ? 'white' : 'gray.800',
           fontFamily: "Space Mono, monospace",
+          backgroundImage: "url('/bg.png')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+          backgroundAttachment: "fixed",
+          minHeight: "100vh",
         },
         // Custom gradient backgrounds
         ".gradient-bg": {
-          background: "linear-gradient(135deg, rgba(0, 212, 170, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%)",
+          background: props.colorMode === 'dark' 
+            ? "linear-gradient(135deg, rgba(0, 212, 170, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%)"
+            : "linear-gradient(135deg, rgba(0, 212, 170, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%)",
         },
         ".card-gradient": {
-          background: "linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%)",
+          background: props.colorMode === 'dark'
+            ? "linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%)"
+            : "linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.6) 100%)",
           backdropFilter: "blur(10px)",
-          border: "1px solid rgba(255, 255, 255, 0.1)",
+          border: props.colorMode === 'dark' 
+            ? "1px solid rgba(255, 255, 255, 0.1)"
+            : "1px solid rgba(0, 0, 0, 0.2)",
         },
-      },
+      }),
     },
 
     components: {

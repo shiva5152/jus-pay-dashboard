@@ -1,4 +1,4 @@
-import { Box, HStack, Heading, Icon, Stack, Text } from "@chakra-ui/react";
+import { Box, HStack, Heading, Icon, Stack, Text, useColorModeValue } from "@chakra-ui/react";
 import { motion } from "framer-motion";
 import { RxDashboard } from "react-icons/rx";
 import { BsArrowDownUp } from "react-icons/bs";
@@ -6,8 +6,10 @@ import { BiSupport } from "react-icons/bi";
 import { Link, useLocation } from "react-router-dom";
 const Sidenav = () => {
   const location = useLocation();
-
-  console.log(location);
+  const bgColor = useColorModeValue('rgba(255, 255, 255, 0.8)', 'rgba(26, 26, 29, 0.3)');
+  const textColor = useColorModeValue('gray.800', 'white');
+  const inactiveColor = useColorModeValue('gray.600', 'dark.300');
+  const borderColor = useColorModeValue('rgba(0, 0, 0, 0.2)', 'rgba(255, 255, 255, 0.1)');
 
   const isActiveLink = (link) => {
     return location.pathname === link;
@@ -33,19 +35,19 @@ const Sidenav = () => {
       transition={{ duration: 0.5, ease: "easeOut" }}
     >
       <Stack
-        bg="dark.900"
-        className="card-gradient"
+        bg={bgColor}
+        backdropFilter="blur(20px)"
         justify="space-between"
         boxShadow={{
           base: "none",
-          lg: "2xl",
+          lg: "0 8px 32px rgba(0, 0, 0, 0.3)",
         }}
         w={{
           base: "full",
           lg: "16rem",
         }}
         h="100vh"
-        borderRight="1px solid rgba(255, 255, 255, 0.1)"
+        borderRight={`1px solid ${borderColor}`}
       >
         <Box>
           <motion.div
@@ -58,7 +60,7 @@ const Sidenav = () => {
               fontSize="20px" 
               as="h1" 
               pt="3.5rem"
-              color="white"
+              color={textColor}
               fontFamily="Sora, sans-serif"
               fontWeight="600"
             >
@@ -75,19 +77,36 @@ const Sidenav = () => {
               >
                 <Link to={nav.link}>
                   <HStack
-                    bg={isActiveLink(nav.link) ? "rgba(0, 212, 170, 0.2)" : "transparent"}
-                    color={isActiveLink(nav.link) ? "accent.teal" : "dark.300"}
+                    bg={isActiveLink(nav.link) 
+                      ? useColorModeValue("rgba(0, 212, 170, 0.1)", "rgba(0, 212, 170, 0.2)")
+                      : "transparent"
+                    }
+                    color={isActiveLink(nav.link) 
+                      ? useColorModeValue("teal.600", "accent.teal")
+                      : inactiveColor
+                    }
                     borderRadius="10px"
                     py="3"
                     px="4"
                     mb="2"
                     _hover={{
-                      bg: "rgba(255, 255, 255, 0.1)",
-                      color: "white",
+                      bg: isActiveLink(nav.link) 
+                        ? useColorModeValue("rgba(0, 212, 170, 0.15)", "rgba(0, 212, 170, 0.25)")
+                        : useColorModeValue("rgba(0, 0, 0, 0.08)", "rgba(255, 255, 255, 0.1)"),
+                      color: isActiveLink(nav.link) 
+                        ? useColorModeValue("teal.600", "accent.teal")
+                        : textColor,
                       transform: "translateX(5px)",
                     }}
                     transition="all 0.2s ease"
-                    border={isActiveLink(nav.link) ? "1px solid rgba(0, 212, 170, 0.3)" : "1px solid transparent"}
+                    border={isActiveLink(nav.link) 
+                      ? useColorModeValue("1px solid rgba(0, 212, 170, 0.3)", "1px solid rgba(0, 212, 170, 0.3)")
+                      : "1px solid transparent"
+                    }
+                    boxShadow={isActiveLink(nav.link) 
+                      ? useColorModeValue("0 2px 8px rgba(0, 212, 170, 0.15)", "0 2px 8px rgba(0, 212, 170, 0.1)")
+                      : "none"
+                    }
                   >
                     <Icon as={nav.icon} />
                     <Text fontSize="14px" fontWeight="medium" fontFamily="Space Mono, monospace">
@@ -111,15 +130,32 @@ const Sidenav = () => {
                 borderRadius="10px"
                 py="3"
                 px="4"
-                bg={isActiveLink("/support") ? "rgba(0, 212, 170, 0.2)" : "transparent"}
-                color={isActiveLink("/support") ? "accent.teal" : "dark.300"}
+                bg={isActiveLink("/support") 
+                  ? useColorModeValue("rgba(0, 212, 170, 0.1)", "rgba(0, 212, 170, 0.2)")
+                  : "transparent"
+                }
+                color={isActiveLink("/support") 
+                  ? useColorModeValue("teal.600", "accent.teal")
+                  : inactiveColor
+                }
                 _hover={{
-                  bg: "rgba(255, 255, 255, 0.1)",
-                  color: "white",
+                  bg: isActiveLink("/support") 
+                    ? useColorModeValue("rgba(0, 212, 170, 0.15)", "rgba(0, 212, 170, 0.25)")
+                    : useColorModeValue("rgba(0, 0, 0, 0.08)", "rgba(255, 255, 255, 0.1)"),
+                  color: isActiveLink("/support") 
+                    ? useColorModeValue("teal.600", "accent.teal")
+                    : textColor,
                   transform: "translateX(5px)",
                 }}
                 transition="all 0.2s ease"
-                border={isActiveLink("/support") ? "1px solid rgba(0, 212, 170, 0.3)" : "1px solid transparent"}
+                border={isActiveLink("/support") 
+                  ? useColorModeValue("1px solid rgba(0, 212, 170, 0.3)", "1px solid rgba(0, 212, 170, 0.3)")
+                  : "1px solid transparent"
+                }
+                boxShadow={isActiveLink("/support") 
+                  ? useColorModeValue("0 2px 8px rgba(0, 212, 170, 0.15)", "0 2px 8px rgba(0, 212, 170, 0.1)")
+                  : "none"
+                }
               >
                 <Icon as={BiSupport} />
                 <Text fontSize="14px" fontWeight="medium" fontFamily="Space Mono, monospace">

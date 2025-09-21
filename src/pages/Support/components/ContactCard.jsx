@@ -10,24 +10,35 @@ import {
   Text,
   Textarea,
   Button,
+  useColorModeValue,
 } from "@chakra-ui/react";
 import React from "react";
 
 const ContactCard = () => {
+  const bgColor = useColorModeValue('white', 'dark.900');
+  const textColor = useColorModeValue('gray.800', 'white');
+  const secondaryTextColor = useColorModeValue('gray.600', 'dark.300');
+  const borderColor = useColorModeValue('rgba(0, 0, 0, 0.2)', 'rgba(255, 255, 255, 0.1)');
+  const boxShadow = useColorModeValue('0 8px 32px rgba(0, 0, 0, 0.1)', '0 8px 32px rgba(0, 0, 0, 0.3)');
+  const inputBg = useColorModeValue('white', 'dark.800');
+  const inputBorder = useColorModeValue('rgba(0, 0, 0, 0.2)', 'rgba(255, 255, 255, 0.1)');
+  
   return (
     <Card 
-      p="6" 
+      p="5" 
       borderRadius="1rem"
-      bg="dark.900"
+      bg={bgColor}
       className="card-gradient"
-      border="1px solid rgba(255, 255, 255, 0.1)"
-      boxShadow="0 8px 32px rgba(0, 0, 0, 0.3)"
+      border={`1px solid ${borderColor}`}
+      boxShadow={boxShadow}
+      h="full"
+      maxH="650px"
     >
-      <Stack spacing={6}>
+      <Stack spacing={5} h="full" justify="space-between">
         <Text 
           fontWeight="medium" 
           fontSize="sm"
-          color="dark.300"
+          color={secondaryTextColor}
           fontFamily="Space Mono, monospace"
         >
           You will receive response within 24 hours of time of submit.
@@ -38,59 +49,62 @@ const ContactCard = () => {
             base: "column",
             md: "row",
           }}
+          spacing={4}
         >
           <FormControl>
-            <FormLabel color="dark.300" fontFamily="Space Mono, monospace">Name</FormLabel>
+            <FormLabel color={secondaryTextColor} fontFamily="Space Mono, monospace">Name</FormLabel>
             <Input 
               placeholder="Enter Your Name.." 
-              bg="dark.800"
-              border="1px solid rgba(255, 255, 255, 0.1)"
-              color="white"
+              bg={inputBg}
+              border={`1px solid ${inputBorder}`}
+              color={textColor}
               fontFamily="Space Mono, monospace"
-              _placeholder={{ color: "dark.400" }}
+              _placeholder={{ color: secondaryTextColor }}
               _focus={{ borderColor: "accent.teal" }}
             />
           </FormControl>
           <FormControl>
-            <FormLabel color="dark.300" fontFamily="Space Mono, monospace">Surename</FormLabel>
+            <FormLabel color={secondaryTextColor} fontFamily="Space Mono, monospace">Surename</FormLabel>
             <Input 
               placeholder="Enter Your Surename.." 
-              bg="dark.800"
-              border="1px solid rgba(255, 255, 255, 0.1)"
-              color="white"
+              bg={inputBg}
+              border={`1px solid ${inputBorder}`}
+              color={textColor}
               fontFamily="Space Mono, monospace"
-              _placeholder={{ color: "dark.400" }}
+              _placeholder={{ color: secondaryTextColor }}
               _focus={{ borderColor: "accent.teal" }}
             />
           </FormControl>
         </HStack>
         <FormControl>
-          <FormLabel color="dark.300" fontFamily="Space Mono, monospace">Email</FormLabel>
+          <FormLabel color={secondaryTextColor} fontFamily="Space Mono, monospace">Email</FormLabel>
           <Input 
             type="email" 
             placeholder="Enter Your Email.." 
-            bg="dark.800"
-            border="1px solid rgba(255, 255, 255, 0.1)"
-            color="white"
+            bg={inputBg}
+            border={`1px solid ${inputBorder}`}
+            color={textColor}
             fontFamily="Space Mono, monospace"
-            _placeholder={{ color: "dark.400" }}
+            _placeholder={{ color: secondaryTextColor }}
             _focus={{ borderColor: "accent.teal" }}
           />
         </FormControl>
         <FormControl>
-          <FormLabel color="dark.300" fontFamily="Space Mono, monospace">Message</FormLabel>
+          <FormLabel color={secondaryTextColor} fontFamily="Space Mono, monospace">Message</FormLabel>
           <Textarea 
             placeholder="Enter Your Message.." 
-            bg="dark.800"
-            border="1px solid rgba(255, 255, 255, 0.1)"
-            color="white"
+            bg={inputBg}
+            border={`1px solid ${inputBorder}`}
+            color={textColor}
             fontFamily="Space Mono, monospace"
-            _placeholder={{ color: "dark.400" }}
+            _placeholder={{ color: secondaryTextColor }}
             _focus={{ borderColor: "accent.teal" }}
+            minH="120px"
+            resize="vertical"
           />
         </FormControl>
         <Checkbox defaultChecked colorScheme="teal">
-          <Text fontSize="xs" color="dark.300" fontFamily="Space Mono, monospace">
+          <Text fontSize="xs" color={secondaryTextColor} fontFamily="Space Mono, monospace">
             I agree with
             <Box as="span" color="accent.teal">
               {" "}
@@ -108,8 +122,18 @@ const ContactCard = () => {
           </Button>
           <Button 
             fontSize="sm" 
-            variant="secondary"
+            bg={useColorModeValue('gray.200', 'dark.800')}
+            color={useColorModeValue('gray.800', 'white')}
+            border={`1px solid ${useColorModeValue('rgba(0, 0, 0, 0.2)', 'rgba(255, 255, 255, 0.1)')}`}
+            _hover={{
+              bg: useColorModeValue('gray.300', 'dark.700'),
+              transform: 'translateY(-1px)',
+            }}
+            _active={{
+              transform: 'translateY(0)',
+            }}
             fontFamily="Space Mono, monospace"
+            transition="all 0.2s ease"
           >
             Book a Meeting
           </Button>

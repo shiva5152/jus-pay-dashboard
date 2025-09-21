@@ -1,0 +1,49 @@
+/* Global styles for the entire project */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background-image: url('/bg.png') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  font-family: 'Space Mono', monospace !important;
+  min-height: 100vh !important;
+}
+
+/* Dark theme styles */
+[data-theme="dark"] body,
+.chakra-ui-dark body {
+  color: white !important;
+}
+
+/* Light theme styles */
+[data-theme="light"] body,
+.chakra-ui-light body {
+  color: #1a1a1a !important;
+}
+
+#root {
+  min-height: 100vh;
+  position: relative;
+  background-image: url('/bg.png') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+/* Ensure all pages inherit the background */
+#root > * {
+  min-height: 100vh;
+}

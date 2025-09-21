@@ -7,14 +7,20 @@ import {
   Icon,
   Stack,
   Text,
+  useColorModeValue,
 } from "@chakra-ui/react";
 import { motion } from "framer-motion";
 import { CustomCard } from "../../../chakra/CustomCard";
 import { BsCurrencyRupee } from "react-icons/bs";
 import { FaBtc } from "react-icons/fa";
 import { Fragment } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Transactions = () => {
+  const navigate = useNavigate();
+  const textColor = useColorModeValue('gray.800', 'white');
+  const secondaryTextColor = useColorModeValue('gray.600', 'dark.300');
+  
   const transactions = [
     {
       id: "1",
@@ -49,7 +55,7 @@ const Transactions = () => {
         <Text 
           mb="6" 
           fontSize="sm" 
-          color="dark.300"
+          color={secondaryTextColor}
           fontFamily="Space Mono, monospace"
         >
           Recent Transactions
@@ -78,7 +84,7 @@ const Transactions = () => {
                     <Stack spacing={0}>
                       <Text 
                         textStyle="h6" 
-                        color="white"
+                        color={textColor}
                         fontFamily="Space Mono, monospace"
                       >
                         {transaction.text}
@@ -114,6 +120,7 @@ const Transactions = () => {
             mt="6" 
             variant="secondary"
             fontFamily="Space Mono, monospace"
+            onClick={() => navigate('/transactions')}
           >
             View All
           </Button>

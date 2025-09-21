@@ -2,7 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App.jsx";
 import "./index.css";
-import { ChakraProvider } from "@chakra-ui/react";
+import { ChakraProvider, ColorModeScript } from "@chakra-ui/react";
 import "@fontsource/space-mono";
 import "@fontsource/space-mono/400.css";
 import "@fontsource/space-mono/700.css";
@@ -19,7 +19,17 @@ import { theme } from "./theme/index.js";
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <ChakraProvider theme={theme}>
-      <App />
+      <ColorModeScript initialColorMode={theme.config.initialColorMode} />
+      <div style={{
+        minHeight: '100vh',
+        backgroundImage: 'url(/bg.png)',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
+        backgroundAttachment: 'fixed'
+      }}>
+        <App />
+      </div>
     </ChakraProvider>
   </React.StrictMode>
 );

@@ -9,7 +9,7 @@ const DashboardLayout = ({ title, children }) => {
   const { isOpen, onClose, onOpen } = useDisclosure();
 
   return (
-    <Flex minH="100vh" bg="dark.950" className="gradient-bg">
+    <Flex minH="100vh">
       <Box
         display={{
           base: "none",

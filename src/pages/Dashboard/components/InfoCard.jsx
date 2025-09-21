@@ -1,8 +1,11 @@
-import { Tag, Text } from "@chakra-ui/react";
+import { Tag, Text, useColorModeValue } from "@chakra-ui/react";
 import { motion } from "framer-motion";
 import { CustomCard } from "../../../chakra/CustomCard";
 
 const InfoCard = ({ imgUrl, text, tagText, inverted }) => {
+  const bgColor = useColorModeValue('white', 'dark.900');
+  const textColor = useColorModeValue('gray.800', 'white');
+  
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -11,7 +14,7 @@ const InfoCard = ({ imgUrl, text, tagText, inverted }) => {
       whileHover={{ scale: 1.02, y: -5 }}
     >
       <CustomCard
-        bgColor={inverted ? "accent.purple" : "dark.900"}
+        bgColor={inverted ? "accent.purple" : bgColor}
         bgImage={imgUrl}
         bgSize="cover"
         bgRepeat="no-repeat"
@@ -57,7 +60,7 @@ const InfoCard = ({ imgUrl, text, tagText, inverted }) => {
             mt="4"
             fontWeight="600"
             textStyle="h5"
-            color="white"
+            color={inverted ? "white" : textColor}
             fontFamily="Sora, sans-serif"
           >
             {text}
