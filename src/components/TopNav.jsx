@@ -1,26 +1,18 @@
 import {
   Box,
-  Button,
-  Container,
-  Flex,
   HStack,
   Heading,
   Icon,
   Menu,
-  MenuButton,
-  MenuItem,
-  MenuList,
   useColorModeValue,
 } from "@chakra-ui/react";
 import { motion } from "framer-motion";
 import { FaBars, FaUserTie } from "react-icons/fa";
 import ThemeToggle from "./ThemeToggle";
 const TopNav = ({ title, onOpen }) => {
-  const bgColor = useColorModeValue('rgba(255, 255, 255, 0.8)', 'rgba(26, 26, 29, 0.3)');
-  const textColor = useColorModeValue('gray.800', 'white');
-  const borderColor = useColorModeValue('rgba(0, 0, 0, 0.2)', 'rgba(255, 255, 255, 0.1)');
-  const menuBg = useColorModeValue('white', 'dark.800');
-  const menuBorder = useColorModeValue('rgba(0, 0, 0, 0.2)', 'rgba(255, 255, 255, 0.1)');
+const bgColor = useColorModeValue('rgba(255, 255, 255, 0.8)', 'rgba(26, 26, 29, 0.3)');
+const textColor = useColorModeValue('gray.800', 'white');
+const borderColor = useColorModeValue('rgba(0, 0, 0, 0.2)', 'rgba(255, 255, 255, 0.1)');
   
   return (
     <motion.div

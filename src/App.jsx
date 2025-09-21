@@ -3,7 +3,7 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
 import Support from "./pages/Support/Support";
 import TransactionPage from "./pages/Transaction/Transaction";
-import Assignment from "./pages/Assignment/Assignment";
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -16,10 +16,6 @@ const router = createBrowserRouter([
   {
     path: "/support",
     element: <Support />,
-  },
-  {
-    path: "/assignment",
-    element: <Assignment />,
   },
 ]);
 

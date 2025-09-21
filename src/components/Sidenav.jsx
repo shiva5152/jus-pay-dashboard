@@ -64,7 +64,7 @@ const Sidenav = () => {
               fontFamily="Sora, sans-serif"
               fontWeight="600"
             >
-              @DOSOMECODING
+              @JUSPAY
             </Heading>
           </motion.div>
           <Box mt="6" mx="3">

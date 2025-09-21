@@ -224,4 +224,4 @@ export const tableData = [
       amount: "-3.2 ETH",
       status: "pending",
     },
-  ];
+];
