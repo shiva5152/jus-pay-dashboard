@@ -5,7 +5,7 @@ import { BiTransfer } from "react-icons/bi";
 export const tableData = [
     {
       id: "HD82NA2H",
-      date: "2023-06-20",
+      date: "2025-01-15",
       time: "07:00 AM",
       type: {
         name: "INR Deposit",
@@ -18,7 +18,7 @@ export const tableData = [
     },
     {
       id: "HD82NA4H",
-      date: "2023-06-18",
+      date: "2025-01-14",
       time: "07:00 AM",
       type: {
         name: "INR Withdraw",
@@ -31,7 +31,7 @@ export const tableData = [
     },
     {
       id: "HD82NA5H",
-      date: "2023-06-18",
+      date: "2025-01-14",
       time: "07:00 AM",
       type: {
         name: "Buy BTC",
@@ -44,7 +44,7 @@ export const tableData = [
     },
     {
       id: "HD82NA6H",
-      date: "2023-06-18",
+      date: "2025-01-14",
       time: "07:00 AM",
       type: {
         name: "Sell BTC",
@@ -57,7 +57,7 @@ export const tableData = [
     },
     {
       id: "HD82NA7H",
-      date: "2023-06-20",
+      date: "2025-01-15",
       time: "07:00 AM",
       type: {
         name: "BTC Deposit",
@@ -70,7 +70,7 @@ export const tableData = [
     },
     {
       id: "HD82NA8H",
-      date: "2023-06-18",
+      date: "2025-01-14",
       time: "07:00 AM",
       type: {
         name: "BTC Withdraw",
@@ -83,7 +83,7 @@ export const tableData = [
     },
     {
       id: "HD82NA9H",
-      date: "2023-06-17",
+      date: "2025-01-13",
       time: "02:30 PM",
       type: {
         name: "INR Deposit",
@@ -96,7 +96,7 @@ export const tableData = [
     },
     {
       id: "HD82NA0H",
-      date: "2023-06-16",
+      date: "2025-01-12",
       time: "11:45 AM",
       type: {
         name: "Buy ETH",
@@ -109,7 +109,7 @@ export const tableData = [
     },
     {
       id: "HD82NA1H",
-      date: "2023-06-15",
+      date: "2025-01-11",
       time: "09:30 AM",
       type: {
         name: "INR Deposit",
@@ -122,7 +122,7 @@ export const tableData = [
     },
     {
       id: "HD82NA2B",
-      date: "2023-06-14",
+      date: "2025-01-10",
       time: "03:15 PM",
       type: {
         name: "Sell BTC",
@@ -135,7 +135,7 @@ export const tableData = [
     },
     {
       id: "HD82NA3H",
-      date: "2023-06-13",
+      date: "2025-01-09",
       time: "01:20 PM",
       type: {
         name: "BTC Withdraw",
@@ -148,7 +148,7 @@ export const tableData = [
     },
     {
       id: "HD82NA4B",
-      date: "2023-06-12",
+      date: "2025-01-08",
       time: "10:45 AM",
       type: {
         name: "INR Withdraw",
@@ -161,7 +161,7 @@ export const tableData = [
     },
     {
       id: "HD82NA5B",
-      date: "2023-06-11",
+      date: "2025-01-07",
       time: "08:30 AM",
       type: {
         name: "Buy BTC",
@@ -174,7 +174,7 @@ export const tableData = [
     },
     {
       id: "HD82NA6B",
-      date: "2023-06-10",
+      date: "2025-01-06",
       time: "04:00 PM",
       type: {
         name: "BTC Deposit",
@@ -187,7 +187,7 @@ export const tableData = [
     },
     {
       id: "HD82NA7B",
-      date: "2023-06-09",
+      date: "2025-01-05",
       time: "12:15 PM",
       type: {
         name: "INR Deposit",
@@ -200,7 +200,7 @@ export const tableData = [
     },
     {
       id: "HD82NA8B",
-      date: "2023-06-08",
+      date: "2025-01-04",
       time: "06:45 AM",
       type: {
         name: "Sell ETH",
@@ -213,7 +213,7 @@ export const tableData = [
     },
     {
       id: "HD82NA9B",
-      date: "2023-06-07",
+      date: "2025-01-03",
       time: "02:30 PM",
       type: {
         name: "ETH Withdraw",

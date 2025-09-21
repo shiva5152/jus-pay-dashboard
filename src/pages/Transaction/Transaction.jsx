@@ -11,23 +11,39 @@ import {
   Tag,
   Text,
   useColorModeValue,
+  Select,
+  VStack,
 } from "@chakra-ui/react";
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect } from "react";
 import DashboardLayout from "../../components/DashboardLayout";
 import { AiOutlineDownload } from "react-icons/ai";
 import TransactionTable from "./components/TransactionTable";
 import { BsSearch } from "react-icons/bs";
+import { useAppDispatch, useAppSelector } from "../../store/hooks.js";
+import {
+  setSearchTerm,
+  setSelectedCategory,
+  setSelectedStatus,
+  setDateRange,
+  setCurrentPage,
+  updateFilteredData,
+  updateCounts,
+} from "../../store/slices/transactionSlice.js";
+import { filterTransactions, calculateCounts } from "../../utils/filterUtils.js";
+import ReactPaginate from "react-paginate";
 const TransactionPage = () => {
-  const [selectedFilter, setSelectedFilter] = useState("All");
-  const [searchTerm, setSearchTerm] = useState("");
-  const [actualCounts, setActualCounts] = useState({
-    All: 0,
-    Deposit: 0,
-    Withdraw: 0,
-    Trade: 0,
-  });
-  const [filteredData, setFilteredData] = useState([]);
+  const dispatch = useAppDispatch();
+  const {
+    data,
+    filteredData,
+    searchTerm,
+    selectedCategory,
+    selectedStatus,
+    dateRange,
+    pagination,
+    counts,
+  } = useAppSelector((state) => state.transactions);
   
   const bgColor = useColorModeValue('white', 'dark.900');
   const textColor = useColorModeValue('gray.800', 'white');
@@ -35,6 +51,23 @@ const TransactionPage = () => {
   const borderColor = useColorModeValue('rgba(0, 0, 0, 0.2)', 'rgba(255, 255, 255, 0.1)');
   const inputBg = useColorModeValue('white', 'dark.800');
   const inputBorder = useColorModeValue('rgba(0, 0, 0, 0.2)', 'rgba(255, 255, 255, 0.1)');
+
+  // Filter data whenever filters change
+  useEffect(() => {
+    const filtered = filterTransactions(data, {
+      searchTerm,
+      selectedCategory,
+      selectedStatus,
+      dateRange,
+    });
+    dispatch(updateFilteredData(filtered));
+    dispatch(updateCounts(calculateCounts(filtered)));
+  }, [data, searchTerm, selectedCategory, selectedStatus, dateRange, dispatch]);
+
+  // Get paginated data
+  const startIndex = (pagination.currentPage - 1) * pagination.itemsPerPage;
+  const endIndex = startIndex + pagination.itemsPerPage;
+  const paginatedData = filteredData.slice(startIndex, endIndex);
 
   // CSV Export function
   const exportToCSV = () => {
@@ -65,7 +98,7 @@ const TransactionPage = () => {
     const link = document.createElement("a");
     const url = URL.createObjectURL(blob);
     link.setAttribute("href", url);
-    link.setAttribute("download", `transactions_${selectedFilter.toLowerCase()}_${new Date().toISOString().split('T')[0]}.csv`);
+    link.setAttribute("download", `transactions_${selectedCategory.toLowerCase()}_${new Date().toISOString().split('T')[0]}.csv`);
     link.style.visibility = "hidden";
     document.body.appendChild(link);
     link.click();
@@ -75,21 +108,33 @@ const TransactionPage = () => {
   const tabs = [
     {
       name: "All",
-      count: actualCounts.All,
+      count: counts.All,
     },
     {
       name: "Deposit",
-      count: actualCounts.Deposit,
+      count: counts.Deposit,
     },
     {
       name: "Withdraw",
-      count: actualCounts.Withdraw,
+      count: counts.Withdraw,
     },
     {
       name: "Trade",
-      count: actualCounts.Trade,
+      count: counts.Trade,
     },
   ];
+
+  const statusOptions = [
+    { value: "All", label: "All Status" },
+    { value: "pending", label: "Pending" },
+    { value: "processing", label: "Processing" },
+    { value: "completed", label: "Completed" },
+    { value: "cancelled", label: "Cancelled" },
+  ];
+
+  const handlePageChange = ({ selected }) => {
+    dispatch(setCurrentPage(selected + 1));
+  };
 
   return (
     <DashboardLayout title="Transactions">
@@ -130,13 +175,13 @@ const TransactionPage = () => {
                   display="flex" 
                   gap="2" 
                   pb="4"
-                  color={selectedFilter === tab.name ? "accent.teal" : "dark.300"}
+                  color={selectedCategory === tab.name ? "accent.teal" : secondaryTextColor}
                   fontFamily="Space Mono, monospace"
-                  borderBottom={selectedFilter === tab.name ? "2px solid" : "2px solid transparent"}
-                  borderColor={selectedFilter === tab.name ? "accent.teal" : "transparent"}
+                  borderBottom={selectedCategory === tab.name ? "2px solid" : "2px solid transparent"}
+                  borderColor={selectedCategory === tab.name ? "accent.teal" : "transparent"}
                   borderRadius="0"
                   _hover={{ color: "white" }}
-                  onClick={() => setSelectedFilter(tab.name)}
+                  onClick={() => dispatch(setSelectedCategory(tab.name))}
                 >
                   {tab.name}{" "}
                   <Tag 
@@ -171,20 +216,107 @@ const TransactionPage = () => {
                     _placeholder={{ color: secondaryTextColor }}
                     _focus={{ borderColor: "accent.teal" }}
                     value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
+                    onChange={(e) => dispatch(setSearchTerm(e.target.value))}
                   />
                 </InputGroup>
               </motion.div>
         </Box>
 
-        <Box px={0} pt={4}>
-          <TransactionTable 
-            searchTerm={searchTerm} 
-            selectedFilter={selectedFilter} 
-            onCountsUpdate={setActualCounts}
-            onFilteredDataUpdate={setFilteredData}
-          />
+        {/* Additional Filters */}
+        <Box p="4" borderTop={`1px solid ${borderColor}`}>
+          <HStack spacing="4" wrap="wrap">
+            <VStack align="start" spacing="2">
+              <Text fontSize="sm" color={secondaryTextColor} fontFamily="Space Mono, monospace">
+                Status Filter:
+              </Text>
+              <Select
+                value={selectedStatus}
+                onChange={(e) => dispatch(setSelectedStatus(e.target.value))}
+                bg={inputBg}
+                border={`1px solid ${inputBorder}`}
+                color={textColor}
+                fontFamily="Space Mono, monospace"
+                size="sm"
+                w="150px"
+              >
+                {statusOptions.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </Select>
+            </VStack>
+
+            <VStack align="start" spacing="2">
+              <Text fontSize="sm" color={secondaryTextColor} fontFamily="Space Mono, monospace">
+                Start Date:
+              </Text>
+              <Input
+                type="date"
+                value={dateRange.startDate || ''}
+                onChange={(e) => dispatch(setDateRange({
+                  ...dateRange,
+                  startDate: e.target.value
+                }))}
+                bg={inputBg}
+                border={`1px solid ${inputBorder}`}
+                color={textColor}
+                fontFamily="Space Mono, monospace"
+                size="sm"
+                w="150px"
+              />
+            </VStack>
+
+            <VStack align="start" spacing="2">
+              <Text fontSize="sm" color={secondaryTextColor} fontFamily="Space Mono, monospace">
+                End Date:
+              </Text>
+              <Input
+                type="date"
+                value={dateRange.endDate || ''}
+                onChange={(e) => dispatch(setDateRange({
+                  ...dateRange,
+                  endDate: e.target.value
+                }))}
+                bg={inputBg}
+                border={`1px solid ${inputBorder}`}
+                color={textColor}
+                fontFamily="Space Mono, monospace"
+                size="sm"
+                w="150px"
+              />
+            </VStack>
+          </HStack>
         </Box>
+
+        <Box px={0} pt={4}>
+          <TransactionTable data={paginatedData} />
+        </Box>
+
+        {/* Pagination */}
+        {pagination.totalItems > pagination.itemsPerPage && (
+          <Box p="4" borderTop={`1px solid ${borderColor}`}>
+            <Flex justify="center" align="center">
+              <ReactPaginate
+                previousLabel="Previous"
+                nextLabel="Next"
+                breakLabel="..."
+                pageCount={Math.ceil(pagination.totalItems / pagination.itemsPerPage)}
+                marginPagesDisplayed={2}
+                pageRangeDisplayed={5}
+                onPageChange={handlePageChange}
+                containerClassName="pagination"
+                activeClassName="active"
+                previousClassName="pagination-previous"
+                nextClassName="pagination-next"
+                pageClassName="pagination-page"
+                breakClassName="pagination-break"
+                disabledClassName="pagination-disabled"
+                forcePage={pagination.currentPage - 1}
+              />
+            </Flex>
+          </Box>
+        )}
         </Card>
       </motion.div>
     </DashboardLayout>

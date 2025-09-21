@@ -89,6 +89,10 @@ const Sidenav = () => {
                     py="3"
                     px="4"
                     mb="2"
+                    role="menuitem"
+                    tabIndex={0}
+                    aria-current={isActiveLink(nav.link) ? "page" : undefined}
+                    aria-label={`Navigate to ${nav.text}`}
                     _hover={{
                       bg: isActiveLink(nav.link) 
                         ? useColorModeValue("rgba(0, 212, 170, 0.15)", "rgba(0, 212, 170, 0.25)")
@@ -138,6 +142,10 @@ const Sidenav = () => {
                   ? useColorModeValue("teal.600", "accent.teal")
                   : inactiveColor
                 }
+                role="menuitem"
+                tabIndex={0}
+                aria-current={isActiveLink("/support") ? "page" : undefined}
+                aria-label="Navigate to Support"
                 _hover={{
                   bg: isActiveLink("/support") 
                     ? useColorModeValue("rgba(0, 212, 170, 0.15)", "rgba(0, 212, 170, 0.25)")

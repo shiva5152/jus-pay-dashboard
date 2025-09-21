@@ -47,3 +47,103 @@ body {
 #root > * {
   min-height: 100vh;
 }
+
+/* Pagination Styles */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 8px;
+}
+
+.pagination-page,
+.pagination-previous,
+.pagination-next,
+.pagination-break {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-family: 'Space Mono', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.pagination-page {
+  color: #666;
+  background: transparent;
+}
+
+.pagination-page:hover {
+  background: rgba(0, 212, 170, 0.1);
+  color: #00d4aa;
+  border-color: rgba(0, 212, 170, 0.2);
+}
+
+.pagination-page.active {
+  background: #00d4aa;
+  color: white;
+  border-color: #00d4aa;
+}
+
+.pagination-previous,
+.pagination-next {
+  color: #666;
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.pagination-previous:hover,
+.pagination-next:hover {
+  background: rgba(0, 212, 170, 0.1);
+  color: #00d4aa;
+  border-color: rgba(0, 212, 170, 0.2);
+}
+
+.pagination-break {
+  color: #999;
+  cursor: default;
+}
+
+.pagination-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Dark theme pagination */
+.chakra-ui-dark .pagination-page {
+  color: #ccc;
+}
+
+.chakra-ui-dark .pagination-page:hover {
+  background: rgba(0, 212, 170, 0.2);
+  color: #00d4aa;
+  border-color: rgba(0, 212, 170, 0.3);
+}
+
+.chakra-ui-dark .pagination-previous,
+.chakra-ui-dark .pagination-next {
+  color: #ccc;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.chakra-ui-dark .pagination-previous:hover,
+.chakra-ui-dark .pagination-next:hover {
+  background: rgba(0, 212, 170, 0.2);
+  color: #00d4aa;
+  border-color: rgba(0, 212, 170, 0.3);
+}
+
+.chakra-ui-dark .pagination-break {
+  color: #888;
+}

@@ -61,6 +61,9 @@ const ContactCard = () => {
               fontFamily="Space Mono, monospace"
               _placeholder={{ color: secondaryTextColor }}
               _focus={{ borderColor: "accent.teal" }}
+              aria-required="true"
+              aria-describedby="name-help"
+              id="name-input"
             />
           </FormControl>
           <FormControl>
@@ -117,6 +120,11 @@ const ContactCard = () => {
             fontSize="sm" 
             variant="primary"
             fontFamily="Space Mono, monospace"
+            aria-label="Send contact message"
+            type="submit"
+            _focus={{
+              boxShadow: '0 0 0 3px rgba(66, 153, 225, 0.6)',
+            }}
           >
             Send a Message
           </Button>
@@ -132,8 +140,13 @@ const ContactCard = () => {
             _active={{
               transform: 'translateY(0)',
             }}
+            _focus={{
+              boxShadow: '0 0 0 3px rgba(66, 153, 225, 0.6)',
+            }}
             fontFamily="Space Mono, monospace"
             transition="all 0.2s ease"
+            aria-label="Book a meeting"
+            type="button"
           >
             Book a Meeting
           </Button>

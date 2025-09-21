@@ -30,18 +30,27 @@ const TopNav = ({ title, onOpen }) => {
     >
       <Box px="4" bg={bgColor} backdropFilter="blur(20px)" borderBottom={`1px solid ${borderColor}`}>
         <HStack maxW="70rem" h="16" justify="space-between" mx="auto">
-          <Icon
-            as={FaBars}
-            onClick={onOpen}
-            display={{
-              base: "block",
-              lg: "none",
-            }}
-            color={textColor}
-            cursor="pointer"
-            _hover={{ color: "accent.teal" }}
-            transition="color 0.2s ease"
-          />
+              <Icon
+                as={FaBars}
+                onClick={onOpen}
+                display={{
+                  base: "block",
+                  lg: "none",
+                }}
+                color={textColor}
+                cursor="pointer"
+                _hover={{ color: "accent.teal" }}
+                transition="color 0.2s ease"
+                role="button"
+                tabIndex={0}
+                aria-label="Open navigation menu"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onOpen();
+                  }
+                }}
+              />
           <Heading 
             fontWeight="600" 
             fontSize="28px" 
@@ -54,7 +63,7 @@ const TopNav = ({ title, onOpen }) => {
           <HStack spacing="3">
             <ThemeToggle />
             <Menu>
-            <MenuButton
+            <div
               as={motion.div}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
@@ -66,25 +75,8 @@ const TopNav = ({ title, onOpen }) => {
                 _hover={{ color: "accent.teal" }}
                 transition="color 0.2s ease"
               />
-            </MenuButton>
-            <MenuList bg={menuBg} border={`1px solid ${menuBorder}`}>
-              <MenuItem 
-                bg="transparent" 
-                color={textColor} 
-                _hover={{ bg: useColorModeValue("rgba(0, 0, 0, 0.1)", "rgba(255, 255, 255, 0.1)") }}
-                fontFamily="Space Mono, monospace"
-              >
-                Logout
-              </MenuItem>
-              <MenuItem 
-                bg="transparent" 
-                color={textColor} 
-                _hover={{ bg: useColorModeValue("rgba(0, 0, 0, 0.1)", "rgba(255, 255, 255, 0.1)") }}
-                fontFamily="Space Mono, monospace"
-              >
-                Support
-              </MenuItem>
-            </MenuList>
+            </div>
+            
           </Menu>
           </HStack>
         </HStack>
