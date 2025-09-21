@@ -21,14 +21,20 @@ const Support = () => {
         transition={{ duration: 0.5, ease: "easeOut" }}
       >
         <Flex
-          gap={6}
+          gap={{
+            base: 4,
+            md: 6,
+          }}
           flexDir={{
             base: "column",
-            xl: "row",
+            lg: "row",
           }}
           align="stretch"
           h="full"
-          minH="650px"
+          minH={{
+            base: "auto",
+            md: "650px",
+          }}
         >
           {/* Left Side - Three Cards Stacked */}
           <motion.div
@@ -37,7 +43,13 @@ const Support = () => {
             transition={{ delay: 0.2, duration: 0.6 }}
             style={{ flex: 1 }}
           >
-            <Stack spacing={7} justify="space-between">
+            <Stack 
+              spacing={{
+                base: 4,
+                md: 7,
+              }} 
+              justify="space-between"
+            >
               {/* Phone Call Card */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -58,14 +70,20 @@ const Support = () => {
                     <Text 
                       fontWeight="600" 
                       as="h2" 
-                      fontSize="xl"
+                      fontSize={{
+                        base: "lg",
+                        md: "xl",
+                      }}
                       color={textColor}
                       fontFamily="Sora, sans-serif"
                     >
                       Contact Us
                     </Text>
                     <Text 
-                      fontSize="sm" 
+                      fontSize={{
+                        base: "xs",
+                        md: "sm",
+                      }} 
                       color={secondaryTextColor}
                       fontFamily="Space Mono, monospace"
                     >
@@ -93,14 +111,20 @@ const Support = () => {
                     <Text 
                       fontWeight="600" 
                       as="h2" 
-                      fontSize="xl"
+                      fontSize={{
+                        base: "lg",
+                        md: "xl",
+                      }}
                       color={textColor}
                       fontFamily="Sora, sans-serif"
                     >
                       Contact Us
                     </Text>
                     <Text 
-                      fontSize="sm" 
+                      fontSize={{
+                        base: "xs",
+                        md: "sm",
+                      }} 
                       color={secondaryTextColor}
                       fontFamily="Space Mono, monospace"
                     >
@@ -130,14 +154,20 @@ const Support = () => {
                     <Text 
                       fontWeight="600" 
                       as="h2" 
-                      fontSize="xl"
+                      fontSize={{
+                        base: "lg",
+                        md: "xl",
+                      }}
                       color={textColor}
                       fontFamily="Sora, sans-serif"
                     >
                       Live Chat
                     </Text>
                     <Text 
-                      fontSize="sm" 
+                      fontSize={{
+                        base: "xs",
+                        md: "sm",
+                      }} 
                       color={secondaryTextColor}
                       fontFamily="Space Mono, monospace"
                     >

@@ -11,19 +11,34 @@ const Dashboard = ({}) => {
       <Grid
         gridTemplateColumns={{
           base: "repeat(1, 1fr)",
+          md: "repeat(2, 1fr)",
+          lg: "repeat(2, 1fr)",
           xl: "repeat(2, 1fr)",
         }}
-        gap="6"
+        gap={{
+          base: "4",
+          md: "6",
+        }}
+        w="100%"
+        maxW="100%"
       >
         <GridItem
           colSpan={{
             base: 1,
+            md: 2,
+            lg: 1,
             xl: 2,
           }}
         >
           <PortfolioSection />
         </GridItem>
-        <GridItem colSpan={1}>
+        <GridItem 
+          colSpan={1}
+          display={{
+            base: "none",
+            lg: "block",
+          }}
+        >
           <PriceSection />
         </GridItem>
         <GridItem colSpan={1}>

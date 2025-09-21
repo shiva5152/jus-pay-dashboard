@@ -24,35 +24,44 @@ const PortfolioSection = () => {
         bg={bgColor}
         className="card-gradient"
         borderRadius="xl"
-        p="6"
+        p={{
+          base: "4",
+          md: "6",
+        }}
         align={{
           base: "flex-start",
-          xl: "center",
+          md: "center",
         }}
         flexDir={{
           base: "column",
-          xl: "row",
+          md: "row",
         }}
         spacing={{
           base: 4,
-          xl: 0,
+          md: 0,
         }}
         border={`1px solid ${borderColor}`}
         boxShadow={boxShadow}
+        w="100%"
+        maxW="100%"
+        overflow="visible"
       >
         <HStack
           spacing={{
             base: 0,
-            xl: 16,
+            md: 4,
+            xl: 8,
           }}
           align={{
             base: "flex-start",
-            xl: "center",
+            md: "center",
           }}
           flexDir={{
             base: "column",
-            xl: "row",
+            md: "row",
           }}
+          flex="1"
+          minW="0"
         >
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -61,11 +70,18 @@ const PortfolioSection = () => {
           >
             <Stack>
               <HStack color={secondaryTextColor}>
-                <Text fontSize="sm" fontFamily="Space Mono, monospace">Total Portfolio Value</Text>
+                <Text fontSize={{
+                  base: "xs",
+                  md: "sm",
+                }} fontFamily="Space Mono, monospace">Total Portfolio Value</Text>
                 <Icon as={AiOutlineInfoCircle} />
               </HStack>
               <Text 
-                textStyle="h2" 
+                fontSize={{
+                  base: "lg",
+                  md: "xl",
+                  lg: "2xl",
+                }}
                 fontWeight="600" 
                 color={textColor}
                 fontFamily="Sora, sans-serif"
@@ -82,7 +98,10 @@ const PortfolioSection = () => {
           >
             <Stack>
               <HStack color={secondaryTextColor}>
-                <Text fontSize="sm" fontFamily="Space Mono, monospace">Wallet Balances</Text>
+                <Text fontSize={{
+                  base: "xs",
+                  md: "sm",
+                }} fontFamily="Space Mono, monospace">Wallet Balances</Text>
               </HStack>
               <HStack
                 spacing={2}
@@ -140,11 +159,21 @@ const PortfolioSection = () => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.6, duration: 0.5 }}
         >
-          <HStack spacing={3}>
+          <HStack 
+            spacing={{
+              base: 2,
+              md: 3,
+            }}
+            flexShrink={0}
+          >
             <Button 
               variant="primary"
               leftIcon={<Icon as={AiOutlineArrowDown} />}
               fontFamily="Space Mono, monospace"
+              size={{
+                base: "sm",
+                md: "md",
+              }}
             >
               Deposit
             </Button>
@@ -152,6 +181,10 @@ const PortfolioSection = () => {
               variant="secondary"
               leftIcon={<Icon as={AiOutlineArrowUp} />}
               fontFamily="Space Mono, monospace"
+              size={{
+                base: "sm",
+                md: "md",
+              }}
             >
               Withdraw
             </Button>

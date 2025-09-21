@@ -143,12 +143,27 @@ const TransactionPage = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
       >
-        <Flex justify="end" mt="2" mb="3">
+        <Flex 
+          justify={{
+            base: "center",
+            md: "end",
+          }} 
+          mt="2" 
+          mb="3"
+        >
           <Button 
             className="export-csv-button"
             variant="secondary"
             leftIcon={<Icon as={AiOutlineDownload} />}
             fontFamily="Space Mono, monospace"
+            size={{
+              base: "sm",
+              md: "md",
+            }}
+            px={{
+              base: "4",
+              md: "6",
+            }}
             onClick={exportToCSV}
           >
             Export CSV
@@ -161,8 +176,58 @@ const TransactionPage = () => {
           border={`1px solid ${borderColor}`}
           boxShadow={useColorModeValue('0 8px 32px rgba(0, 0, 0, 0.1)', '0 8px 32px rgba(0, 0, 0, 0.3)')}
         >
-        <Box pt="4" display="flex" w="full" justifyContent="space-between">
-          <HStack>
+        <Box 
+          pt={{
+            base: "3",
+            md: "4",
+          }} 
+          px={{
+            base: "3",
+            md: "4",
+          }}
+          display="flex" 
+          w="full" 
+          justifyContent="space-between"
+          flexDir={{
+            base: "column",
+            md: "row",
+          }}
+          gap={{
+            base: 4,
+            md: 0,
+          }}
+          align={{
+            base: "stretch",
+            md: "center",
+          }}
+        >
+          <HStack
+            overflowX="auto"
+            spacing={{
+              base: 1,
+              md: 4,
+            }}
+            pb={{
+              base: 2,
+              md: 0,
+            }}
+            css={{
+              '&::-webkit-scrollbar': {
+                height: '4px',
+              },
+              '&::-webkit-scrollbar-track': {
+                background: 'rgba(255, 255, 255, 0.1)',
+                borderRadius: '2px',
+              },
+              '&::-webkit-scrollbar-thumb': {
+                background: 'rgba(0, 212, 170, 0.5)',
+                borderRadius: '2px',
+              },
+              '&::-webkit-scrollbar-thumb:hover': {
+                background: 'rgba(0, 212, 170, 0.7)',
+              },
+            }}
+          >
             {tabs.map((tab, index) => (
               <motion.div
                 key={tab.name}
@@ -173,8 +238,19 @@ const TransactionPage = () => {
                 <Button
                   variant="ghost"
                   display="flex" 
-                  gap="2" 
+                  gap={{
+                    base: "1",
+                    md: "2",
+                  }} 
                   pb="4"
+                  px={{
+                    base: "2",
+                    md: "4",
+                  }}
+                  fontSize={{
+                    base: "xs",
+                    md: "sm",
+                  }}
                   color={selectedCategory === tab.name ? "accent.teal" : secondaryTextColor}
                   fontFamily="Space Mono, monospace"
                   borderBottom={selectedCategory === tab.name ? "2px solid" : "2px solid transparent"}
@@ -182,6 +258,7 @@ const TransactionPage = () => {
                   borderRadius="0"
                   _hover={{ color: "white" }}
                   onClick={() => dispatch(setSelectedCategory(tab.name))}
+                  flexShrink={0}
                 >
                   {tab.name}{" "}
                   <Tag 
@@ -189,6 +266,14 @@ const TransactionPage = () => {
                     color="accent.teal" 
                     borderRadius="full"
                     fontFamily="Space Mono, monospace"
+                    size={{
+                      base: "sm",
+                      md: "md",
+                    }}
+                    fontSize={{
+                      base: "xs",
+                      md: "sm",
+                    }}
                   >
                     {tab.count}
                   </Tag>
@@ -201,10 +286,39 @@ const TransactionPage = () => {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.6, duration: 0.4 }}
+                w={{
+                  base: "100%",
+                  md: "auto",
+                }}
               >
-                <InputGroup maxW="200px" pr="6">
-                  <InputLeftElement pointerEvents="none">
-                    <Icon as={BsSearch} color="dark.300" />
+                <InputGroup 
+                  maxW={{
+                    base: "100%",
+                    sm: "100%",
+                    md: "250px",
+                    lg: "300px",
+                  }} 
+                  pr="6"
+                  size={{
+                    base: "md",
+                    md: "md",
+                  }}
+                >
+                  <InputLeftElement 
+                    pointerEvents="none"
+                    pl={{
+                      base: "3",
+                      md: "4",
+                    }}
+                  >
+                    <Icon 
+                      as={BsSearch} 
+                      color={secondaryTextColor}
+                      boxSize={{
+                        base: "16px",
+                        md: "18px",
+                      }}
+                    />
                   </InputLeftElement>
                   <Input 
                     type="text" 
@@ -213,8 +327,36 @@ const TransactionPage = () => {
                     border={`1px solid ${inputBorder}`}
                     color={textColor}
                     fontFamily="Space Mono, monospace"
-                    _placeholder={{ color: secondaryTextColor }}
-                    _focus={{ borderColor: "accent.teal" }}
+                    fontSize={{
+                      base: "sm",
+                      md: "sm",
+                    }}
+                    pl={{
+                      base: "10",
+                      md: "12",
+                    }}
+                    py={{
+                      base: "3",
+                      md: "4",
+                    }}
+                    borderRadius={{
+                      base: "lg",
+                      md: "md",
+                    }}
+                    _placeholder={{ 
+                      color: secondaryTextColor,
+                      fontSize: {
+                        base: "xs",
+                        md: "sm",
+                      }
+                    }}
+                    _focus={{ 
+                      borderColor: "accent.teal",
+                      boxShadow: "0 0 0 1px var(--chakra-colors-accent-teal)"
+                    }}
+                    _hover={{
+                      borderColor: "accent.teal"
+                    }}
                     value={searchTerm}
                     onChange={(e) => dispatch(setSearchTerm(e.target.value))}
                   />
@@ -223,10 +365,42 @@ const TransactionPage = () => {
         </Box>
 
         {/* Additional Filters */}
-        <Box p="4" borderTop={`1px solid ${borderColor}`}>
-          <HStack spacing="4" wrap="wrap">
+        <Box 
+          p={{
+            base: "3",
+            md: "4",
+          }} 
+          borderTop={`1px solid ${borderColor}`}
+          bg={useColorModeValue('rgba(0, 0, 0, 0.02)', 'rgba(255, 255, 255, 0.02)')}
+        >
+          <VStack 
+            spacing={{
+              base: 3,
+              md: 4,
+            }} 
+            align={{
+              base: "stretch",
+              md: "flex-start",
+            }}
+            w="full"
+          >
+            <HStack 
+              spacing={{
+                base: 2,
+                md: 4,
+              }} 
+              wrap="wrap"
+              justify={{
+                base: "center",
+                md: "flex-start",
+              }}
+              w="full"
+            >
             <VStack align="start" spacing="2">
-              <Text fontSize="sm" color={secondaryTextColor} fontFamily="Space Mono, monospace">
+              <Text fontSize={{
+                base: "xs",
+                md: "sm",
+              }} color={secondaryTextColor} fontFamily="Space Mono, monospace">
                 Status Filter:
               </Text>
               <Select
@@ -236,8 +410,18 @@ const TransactionPage = () => {
                 border={`1px solid ${inputBorder}`}
                 color={textColor}
                 fontFamily="Space Mono, monospace"
-                size="sm"
-                w="150px"
+                size={{
+                  base: "sm",
+                  md: "md",
+                }}
+                w={{
+                  base: "120px",
+                  md: "150px",
+                }}
+                fontSize={{
+                  base: "xs",
+                  md: "sm",
+                }}
               >
                 {statusOptions.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -248,7 +432,10 @@ const TransactionPage = () => {
             </VStack>
 
             <VStack align="start" spacing="2">
-              <Text fontSize="sm" color={secondaryTextColor} fontFamily="Space Mono, monospace">
+              <Text fontSize={{
+                base: "xs",
+                md: "sm",
+              }} color={secondaryTextColor} fontFamily="Space Mono, monospace">
                 Start Date:
               </Text>
               <Input
@@ -262,13 +449,26 @@ const TransactionPage = () => {
                 border={`1px solid ${inputBorder}`}
                 color={textColor}
                 fontFamily="Space Mono, monospace"
-                size="sm"
-                w="150px"
+                size={{
+                  base: "sm",
+                  md: "md",
+                }}
+                w={{
+                  base: "120px",
+                  md: "150px",
+                }}
+                fontSize={{
+                  base: "xs",
+                  md: "sm",
+                }}
               />
             </VStack>
 
             <VStack align="start" spacing="2">
-              <Text fontSize="sm" color={secondaryTextColor} fontFamily="Space Mono, monospace">
+              <Text fontSize={{
+                base: "xs",
+                md: "sm",
+              }} color={secondaryTextColor} fontFamily="Space Mono, monospace">
                 End Date:
               </Text>
               <Input
@@ -282,20 +482,47 @@ const TransactionPage = () => {
                 border={`1px solid ${inputBorder}`}
                 color={textColor}
                 fontFamily="Space Mono, monospace"
-                size="sm"
-                w="150px"
+                size={{
+                  base: "sm",
+                  md: "md",
+                }}
+                w={{
+                  base: "120px",
+                  md: "150px",
+                }}
+                fontSize={{
+                  base: "xs",
+                  md: "sm",
+                }}
               />
             </VStack>
-          </HStack>
+            </HStack>
+          </VStack>
         </Box>
 
-        <Box px={0} pt={4}>
+        <Box 
+          px={{
+            base: "3",
+            md: "4",
+          }} 
+          pt={{
+            base: "3",
+            md: "4",
+          }}
+        >
           <TransactionTable data={paginatedData} />
         </Box>
 
         {/* Pagination */}
         {pagination.totalItems > pagination.itemsPerPage && (
-          <Box p="4" borderTop={`1px solid ${borderColor}`}>
+          <Box 
+            p={{
+              base: "3",
+              md: "4",
+            }} 
+            borderTop={`1px solid ${borderColor}`}
+            bg={useColorModeValue('rgba(0, 0, 0, 0.02)', 'rgba(255, 255, 255, 0.02)')}
+          >
             <Flex justify="center" align="center">
               <ReactPaginate
                 previousLabel="Previous"

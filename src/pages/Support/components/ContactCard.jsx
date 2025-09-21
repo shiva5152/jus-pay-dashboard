@@ -25,19 +25,35 @@ const ContactCard = () => {
   
   return (
     <Card 
-      p="5" 
+      p={{
+        base: "4",
+        md: "5",
+      }} 
       borderRadius="1rem"
       bg={bgColor}
       className="card-gradient"
       border={`1px solid ${borderColor}`}
       boxShadow={boxShadow}
       h="full"
-      maxH="650px"
+      maxH={{
+        base: "auto",
+        md: "650px",
+      }}
     >
-      <Stack spacing={5} h="full" justify="space-between">
+      <Stack 
+        spacing={{
+          base: 4,
+          md: 5,
+        }} 
+        h="full" 
+        justify="space-between"
+      >
         <Text 
           fontWeight="medium" 
-          fontSize="sm"
+          fontSize={{
+            base: "xs",
+            md: "sm",
+          }}
           color={secondaryTextColor}
           fontFamily="Space Mono, monospace"
         >
@@ -64,6 +80,10 @@ const ContactCard = () => {
               aria-required="true"
               aria-describedby="name-help"
               id="name-input"
+              size={{
+                base: "md",
+                md: "lg",
+              }}
             />
           </FormControl>
           <FormControl>

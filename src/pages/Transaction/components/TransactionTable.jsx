@@ -54,8 +54,15 @@ const TransactionTable = ({ data = [] }) => {
       transition={{ duration: 0.5 }}
     >
       <TableContainer
-        maxH="500px"
+        maxH={{
+          base: "400px",
+          md: "500px",
+        }}
         overflowY="auto"
+        overflowX={{
+          base: "auto",
+          md: "hidden",
+        }}
         css={{
           '&::-webkit-scrollbar': {
             width: '6px',

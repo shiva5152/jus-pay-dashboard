@@ -20,8 +20,24 @@ const borderColor = useColorModeValue('rgba(0, 0, 0, 0.2)', 'rgba(255, 255, 255,
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
     >
-      <Box px="4" bg={bgColor} backdropFilter="blur(20px)" borderBottom={`1px solid ${borderColor}`}>
-        <HStack maxW="70rem" h="16" justify="space-between" mx="auto">
+      <Box 
+        px={{
+          base: "4",
+          md: "6",
+        }} 
+        bg={bgColor} 
+        backdropFilter="blur(20px)" 
+        borderBottom={`1px solid ${borderColor}`}
+      >
+        <HStack 
+          maxW="100%"
+          h={{
+            base: "14",
+            md: "16",
+          }} 
+          justify="space-between" 
+          mx="auto"
+        >
               <Icon
                 as={FaBars}
                 onClick={onOpen}
@@ -45,9 +61,17 @@ const borderColor = useColorModeValue('rgba(0, 0, 0, 0.2)', 'rgba(255, 255, 255,
               />
           <Heading 
             fontWeight="600" 
-            fontSize="28px" 
+            fontSize={{
+              base: "16px",
+              md: "20px",
+              lg: "24px",
+            }} 
             color={textColor}
             fontFamily="Sora, sans-serif"
+            textAlign={{
+              base: "center",
+              md: "left",
+            }}
           >
             {title}
           </Heading>

@@ -51,10 +51,13 @@ const Transactions = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut", delay: 0.4 }}
     >
-      <CustomCard h="full">
+      <CustomCard h="full" w="100%" maxW="100%">
         <Text 
           mb="6" 
-          fontSize="sm" 
+          fontSize={{
+            base: "xs",
+            md: "sm",
+          }} 
           color={secondaryTextColor}
           fontFamily="Space Mono, monospace"
         >
@@ -83,14 +86,20 @@ const Transactions = () => {
                   <Flex justify="space-between" w="full">
                     <Stack spacing={0}>
                       <Text 
-                        textStyle="h6" 
+                        fontSize={{
+                          base: "sm",
+                          md: "md",
+                        }}
                         color={textColor}
                         fontFamily="Space Mono, monospace"
                       >
                         {transaction.text}
                       </Text>
                       <Text 
-                        fontSize="sm" 
+                        fontSize={{
+                          base: "xs",
+                          md: "sm",
+                        }} 
                         color="dark.400"
                         fontFamily="Space Mono, monospace"
                       >
@@ -98,7 +107,10 @@ const Transactions = () => {
                       </Text>
                     </Stack>
                     <Text 
-                      textStyle="h6" 
+                      fontSize={{
+                        base: "sm",
+                        md: "md",
+                      }}
                       color={transaction.amount.startsWith('+') ? 'accent.teal' : 'accent.orange'}
                       fontFamily="Space Mono, monospace"
                     >

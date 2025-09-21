@@ -130,8 +130,8 @@ const PriceSection = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
     >
-      <CustomCard>
-        <Flex justify="space-between" align="start">
+      <CustomCard w="100%" maxW="100%">
+        <Flex justify="space-between" align="start" w="100%">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -227,7 +227,14 @@ const PriceSection = () => {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5 }}
         >
-          <Box h="180px" mt="0.5rem" position="relative">
+          <Box 
+            h={{
+              base: "160px",
+              md: "180px",
+            }} 
+            mt="0.5rem" 
+            position="relative"
+          >
             {hoveredPoint && (
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
@@ -254,7 +261,7 @@ const PriceSection = () => {
               </motion.div>
             )}
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={currentData}>
+                <AreaChart data={currentData}>
                 <defs>
                   <linearGradient id="colorPrice" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#8B5CF6" stopOpacity={0.3}/>

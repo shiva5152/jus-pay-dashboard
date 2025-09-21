@@ -20,6 +20,8 @@ const InfoCard = ({ imgUrl, text, tagText, inverted }) => {
         bgRepeat="no-repeat"
         position="relative"
         overflow="hidden"
+        w="100%"
+        maxW="100%"
         _before={{
           content: '""',
           position: "absolute",

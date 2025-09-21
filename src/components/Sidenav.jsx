@@ -43,7 +43,7 @@ const Sidenav = () => {
           lg: "0 8px 32px rgba(0, 0, 0, 0.3)",
         }}
         w={{
-          base: "full",
+          base: "16rem",
           lg: "16rem",
         }}
         h="100vh"
@@ -57,7 +57,11 @@ const Sidenav = () => {
           >
             <Heading 
               textAlign="center" 
-              fontSize="20px" 
+              fontSize={{
+                base: "16px",
+                md: "18px",
+                lg: "20px",
+              }} 
               as="h1" 
               pt="3.5rem"
               color={textColor}
@@ -113,7 +117,11 @@ const Sidenav = () => {
                     }
                   >
                     <Icon as={nav.icon} />
-                    <Text fontSize="14px" fontWeight="medium" fontFamily="Space Mono, monospace">
+                    <Text fontSize={{
+                      base: "12px",
+                      md: "13px",
+                      lg: "14px",
+                    }} fontWeight="medium" fontFamily="Space Mono, monospace">
                       {nav.text}
                     </Text>
                   </HStack>
@@ -166,7 +174,11 @@ const Sidenav = () => {
                 }
               >
                 <Icon as={BiSupport} />
-                <Text fontSize="14px" fontWeight="medium" fontFamily="Space Mono, monospace">
+                <Text fontSize={{
+                  base: "12px",
+                  md: "13px",
+                  lg: "14px",
+                }} fontWeight="medium" fontFamily="Space Mono, monospace">
                   Support
                 </Text>
               </HStack>

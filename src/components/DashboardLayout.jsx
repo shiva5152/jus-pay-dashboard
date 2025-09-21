@@ -1,4 +1,4 @@
-import { Box, Container, Flex, useDisclosure } from "@chakra-ui/react";
+import { Box, Flex, useDisclosure } from "@chakra-ui/react";
 import React from "react";
 import { motion } from "framer-motion";
 import Sidenav from "./Sidenav";
@@ -9,7 +9,7 @@ const DashboardLayout = ({ title, children }) => {
   const { isOpen, onClose, onOpen } = useDisclosure();
 
   return (
-    <Flex minH="100vh">
+    <Flex minH="100vh" w="100%">
       <Box
         display={{
           base: "none",
@@ -19,14 +19,25 @@ const DashboardLayout = ({ title, children }) => {
         <Sidenav />
       </Box>
       <SideDrawer isOpen={isOpen} onClose={onClose} />
-      <Box flexGrow={1}>
+      <Box flexGrow={1} w="100%">
         <TopNav title={title} onOpen={onOpen} />
-        <Container
-          overflowX="hidden"
+        <Box
+          overflowX="visible"
           overflowY="auto"
-          h="calc(100vh - 88px)"
-          mt="6"
-          maxW="70rem"
+          h={{
+            base: "calc(100vh - 80px)",
+            md: "calc(100vh - 88px)",
+          }}
+          mt={{
+            base: "4",
+            md: "6",
+          }}
+          px={{
+            base: "4",
+            md: "6",
+          }}
+          w="100%"
+          maxW="100%"
         >
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -35,7 +46,7 @@ const DashboardLayout = ({ title, children }) => {
           >
             {children}
           </motion.div>
-        </Container>
+        </Box>
       </Box>
     </Flex>
   );
